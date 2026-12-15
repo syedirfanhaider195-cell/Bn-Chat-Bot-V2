@@ -1,0 +1,190 @@
+PEERCONNECT APPLICATION-LAYER PROTOCOL, VERSION 2
+=================================================
+Implementation reference: peerconnect.h, udp.c, chat.c, file_sharing.c,
+peer.c, dht.c. UDP over IPv4 only. Every peer listens on 5000 + peer ID
+(ID 1..32). Maximum datagram length accepted is 1023 bytes. No TCP or
+central coordinator. Protocol v1 traffic is rejected.
+
+1. TEXT DATAGRAMS
+-----------------
+All text datagrams begin with the literal four ASCII bytes "PC2|".
+Subsequent fields are separated by ASCII '|'; there is no trailing NUL or
+newline on the wire. Numeric fields use unsigned decimal ASCII (no binary
+endianness). Sizes below are the maximum valid decimal widths:
+ ID/destination: 1..32 (1-2 bytes); session: uint64 (1-20 bytes);
+ sequence/file ID: uint32 (1-10 bytes); file size: uint64 (1-20 bytes);
+ shard: 0..2 (1 byte); message length: 1..700 (1-3 bytes);
+ hash: exactly 64 lowercase hexadecimal ASCII bytes;
+ filename: 1..127 bytes, no '|', CR or LF; IP: IPv4 dotted decimal <=15 bytes.
+ Session is the Windows FILETIME timestamp at process startup (100 ns ticks
+ since 1601 UTC); unique/increasing for successive starts of a given ID.
+
+Actual text formats (all with the PC2| prefix):
+ HELLO|id|session             discovery and periodic heartbeat
+ WELCOME|id|session           response to HELLO; confirms membership
+ PEER|id|IPv4                 known-peer address hint; receiver sends HELLO
+ PING|id|session              user-requested liveness probe
+ PONG|id|session              liveness response
+ LEAVE|id|session             graceful exit notification
+ FEC|sender|senderSession|destinationSession|seq|destination|kind|shard|len|hex
+                              kind C = group, P = private; hex encodes a shard
+ CHAT_ACK|sender|senderSession|destinationSession|seq
+                              acknowledgement of delivered chat sequence
+ DHT_PUT|owner|hops|fileId|size|hash|filename
+                              store file metadata; hops initially 3
+ DHT_GET|requester|hops|hash    hash lookup; hops initially 3
+ DHT_VALUE|owner|fileId|size|hash|filename
+                              metadata result for hash lookup
+ DHT_GET_NAME|requester|hops|filename
+                              filename lookup; hops initially 3
+ DHT_NAME_VALUE|owner|fileId|size|hash|filename
+                              metadata result for filename lookup
+ DHT_FIND_NODE|id              optional node probe (accepted by handler)
+ DHT_NODE|id                   node response
+ DHT hops is a one-digit nonnegative integer for normal emitted packets.
+ DHT routing uses up to 3 contacts per forward step; lookup records are
+ hints, not proof of current chunk possession.
+
+2. BINARY DATAGRAM HEADER
+-------------------------
+All binary file messages use a packed 250-byte header. All multibyte integer
+fields use network byte order (big endian); single byte fields are unchanged.
+The wire payload is exactly dataLen bytes, at most 512. The full packet is
+250..762 bytes, below the usual Ethernet IPv4 UDP fragmentation threshold.
+The receiver distinguishes binary messages by magic before checking version.
+
+ Offset  Size  Field                Meaning
+      0     4  magic                uint32, 0x50434631 (ASCII PCF1)
+      4     1  version              uint8, must equal 2
+      5     1  type                 uint8, see message types below
+      6     1  sender               peer ID 1..32
+      7     1  destination          peer ID 1..32
+      8     1  shard                DATA: 0=D1, 1=D2, 2=XOR parity
+      9     4  fileId               uint32, first 8 hex digits of SHA-256
+     13     4  blockIndex           uint32, block/page index or final ACK marker
+     17     4  totalBlocks          uint32, ceil(fileSize/1024)
+     21     8  fileSize             uint64, bytes
+     29     8  senderSession        uint64, sender process session
+     37     8  destinationSession   uint64, recipient process session
+     45     4  membership           uint32, inventory membership bitset
+     49     4  generation           uint32, inventory snapshot serial
+     53     2  dataLen              uint16, payload byte count
+     55     1  sourceIndex          0=storage replication, 1=user download
+     56     1  sourceCount          reserved, emitted as zero
+     57   128  filename             NUL-terminated, zero padded
+    185    65  hash                 lowercase SHA-256 hex, NUL terminator
+    250   0..512 data              actual payload (not padded on wire)
+
+The full SHA-256 identifies a file, not the potentially colliding 32-bit ID.
+Unused fields are zero in emitted packets. File size, hash, file ID and block
+count describe the same catalog entry. Requests/data/ACKs carry both session
+IDs. Packets from an obsolete or unknown session are discarded.
+
+ Type   Name            Payload and semantic fields
+ 1      FILE_ANNOUNCE   Empty. Optional metadata announcement accepted by
+                        receiver; v2 normally announces via FILE_INVENTORY.
+ 2      FILE_REQUEST    Empty. blockIndex = zero-based 1024-byte block to fetch.
+                        sourceIndex = storage (0) or download (1).
+ 3      FILE_DATA       Exactly 512 bytes. Same blockIndex/sourceIndex as
+                        request; shard 0/1/2 describes D1/D2/parity.
+ 4      FILE_END        Reserved legacy code; not emitted or needed in v2.
+ 5      FILE_NACK       Empty. Repeat request for a missing block (same format
+                        as FILE_REQUEST); responder retransmits all shards.
+ 6      FILE_ACK        Empty. blockIndex identifies reconstructed block.
+                        0xFFFFFFFF = complete user download SHA-256 verified.
+ 7      FILE_INVENTORY  Bitmap page, blockIndex = page number; sourceIndex=0.
+                        membership and generation identify inventory snapshot.
+                        Each 512-byte page represents up to 4096 chunks.
+                        A set bit at index j (LSB first within each byte)
+                        means the sender stores complete chunk
+                        page*4096+j. Last page is truncated to ceil(chunks/8)
+                        remaining bytes; unused bits are zero.
+                        membership bit p-1 represents active peer ID p.
+                        generation increases in the sender's session.
+
+3. CHAT DELIVERY SEQUENCE
+--------------------------
+Sender snapshots active recipients at queue time. Each destination has an
+independent sequence stream per session pair, starting at 1. Group messages
+are sent independently to every active recipient; private messages enter
+only the chosen recipient stream. Group and private messages share a stream
+per destination to preserve sender order. At most one message per stream
+is outstanding (stop-and-wait); the next waits for CHAT_ACK.
+
+Split len message bytes into two shards of ceil(len/2), padding the end of
+D2 with zero if required. P = D1 XOR D2 bytewise. Hex-encode each shard and
+send FEC for shard 0, 1 and 2 with identical seq and metadata. Recipient
+reconstructs once any two distinct shards arrive; deliver only if seq is
+expected. ACK the delivered seq. An old sequence is never delivered again
+but is ACKed again; unexpected future sequences are ignored. Sender repeats
+unacknowledged FEC shards at 500 ms intervals. On an observed new peer
+session, reset its sequence state and discard old-session queued messages.
+
+4. DISCOVERY AND MEMBERSHIP
+----------------------------
+User enables discovery -> LAN broadcast/local HELLO -> each peer -> WELCOME.
+Known-peer hints can trigger further HELLO exchanges. With automatic scanning
+enabled, HELLO is sent about once per second; when scanning is stopped,
+known peers receive unicast HELLO about every 2 seconds. HELLO/WELCOME
+refresh liveness. A peer with no heartbeat for more than 20 seconds is
+marked inactive; LEAVE for the current session marks it inactive immediately.
+PING/PONG provides optional liveness checks. Startup session IDs distinguish
+new peer processes from delayed traffic. Inventory is exchanged on joining
+and approximately every second thereafter, so a lost announcement is repaired.
+
+5. PUBLISH, REPLICATE AND REBALANCE
+----------------------------------
+Publisher hashes the input and stages 16,384-byte chunks (final chunk may be
+shorter) in its local store. A single peer may publish locally before any
+other peers join. Folder inputs are first archived as ZIP files locally;
+the archive uses the same file packet format and is extracted manually
+by the recipient. Nonempty inputs up to 256 MiB are accepted.
+Catalog identity is the full SHA-256. The sorted list of active
+peer IDs defines the placement of chunk c: position k=(c+fileId) mod n
+(using uint32 addition), and position (k+1) mod n. When only one peer is
+active that peer is the target. Each peer independently calculates placement.
+
+Publisher/other peers -> FILE_INVENTORY -> all active peers. Target peer
+requests blocks of its missing assigned chunks from advertised holders.
+Holder responds with FILE_DATA shards D1, D2 and P. Receiver reconstructs
+blocks, sends FILE_ACK, and atomically writes the complete chunk to disk.
+The next FILE_INVENTORY confirms actual possession. A non-target holder
+removes its extra copy only after the membership view has been stable for
+8 seconds, at least 3 peers remain, and both targets have advertised the
+chunk under the same current membership bitset (fresh within 15 seconds).
+Inventory from earlier generations is rejected. Joining repeats placement/fetching. Departure pauses storage placement until
+option 33 is selected locally, a peer joins, or a local file is published. There is no central chunk map; every peer independently
+maintains received inventories and its own local bitmap.
+
+6. BLOCK TRANSFER, MULTI-SOURCE DOWNLOAD AND FAILURE
+----------------------------------------------------
+A chunk contains 16 transfer blocks of 1024 bytes (last chunk/block may be
+shorter). The holder reads its complete chunk; last block is padded with
+zeros for FEC. Each transfer block is encoded as two 512-byte halves and
+512-byte XOR parity, sent as separate UDP datagrams. Receiver reconstructs
+when any two shards arrive; duplicate shards do not increment progress.
+It writes only the actual file/chunk bytes, never padding.
+
+Download -> select catalog entry -> FILE_REQUEST for missing blocks, using
+multiple active holders concurrently (storage requests also run separately).
+For chunk c and within-chunk block b, select source from the sorted fresh
+advertised holders other than self, indexed by (c+b+attempt) mod sourceCount.
+Request scheduler sends bounded batches; missing blocks time out after
+600 ms and are re-requested with FILE_NACK and incremented attempt, rotating
+providers. Each storage/download stream permits up to 32 partial chunks in
+flight; the monitor has separate request budgets for download and repair.
+Receiver stores reconstructed download chunks at their correct offsets;
+if no remote source is available for a locally held chunk, uses its local
+copy. Repeated requests, ACKs or DATA duplicates do not duplicate bytes.
+The final SHA-256 must match before FILE_ACK with blockIndex=0xFFFFFFFF is
+sent to contributing remote peers. There is no FILE_END dependency.
+
+When a holder crashes, requests can time out and rotate to the other holder
+before heartbeat failure detection. Stale inventories expire after 15 seconds.
+The surviving group recalculates two replica targets; option 33 on surviving
+peers resumes filling missing assigned chunks. New peers receive catalog plus inventory, fetch their
+assigned chunks and trigger safe removal of excess replicas. On restart,
+metadata and complete correctly-sized local chunk files are restored and
+advertised under a new session. Downloaded complete output files are not
+counted as distributed storage. If every copy of a chunk is gone, it is
+unrecoverable; reliability assumes eventual successful packet delivery.

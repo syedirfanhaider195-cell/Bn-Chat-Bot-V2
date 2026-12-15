@@ -1,0 +1,13 @@
+EC330 TERMINAL TESTS (Windows PowerShell)
+Build: .\build.bat (MinGW-w64 gcc required).
+Open four terminals in the extracted folder; run .\peerconnect.exe 1, 2, 3, 4 respectively.
+Use 29 on each, then 4 to confirm membership; 31 then another peer ID for handshake; 30 stops scanning.
+Use 14 twice per peer with distinct files >= 2097152 bytes. 32 checks replication; 17 local counts; 18 chunk locations. Wait for two copies per chunk and no full storage holder before testing.
+PowerShell: Get-ChildItem .\peer_1_store\*.chk | Select-Object Name,Length
+Use 8 for numbered group messages; 10 on receivers to check ordering and duplicates.
+Use 20, select file, use 21 to inspect progress; verify remote sources >=2, 22 verifies hash.
+During a larger download terminate a source terminal (Ctrl+C); check 21 and 22 on downloader. Option 4 detects timeout. Option 33 on surviving peers resumes repair; 32 checks progress.
+Start peer 5 and use 29; check 16,17,18 for catalog and storage allocation.
+Loss test: before starting a peer, $env:PEERCONNECT_LOSS_PERCENT='25'; use 8 and 20; inspect 23. Clear with Remove-Item Env:PEERCONNECT_LOSS_PERCENT.
+Measure elapsed seconds and bytes for throughput; repeat with and without loss and source failure. Record actual results; no measurements are supplied.
+Exit with 26 at main menu. Source review only; Windows build/live testing not performed in this environment.
