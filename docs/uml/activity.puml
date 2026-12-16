@@ -1,0 +1,32 @@
+@startuml
+start
+:Select file from catalog;
+if (Valid selection and free slot?) then (yes)
+ :Create output and download state;
+ while (Chunks remaining and output open?) is (yes)
+  if (Available remote holder?) then (yes)
+   :Request missing blocks;
+   if (Two distinct shards received?) then (yes)
+    :Reconstruct block and acknowledge;
+    :Write completed chunk at file offset;
+   else (no)
+    :Retry after timeout and rotate provider;
+   endif
+  else (no)
+   if (Local chunk available?) then (yes)
+    :Copy local chunk;
+   else (no)
+    :Await source availability;
+   endif
+  endif
+ endwhile (no)
+ if (All chunks written and SHA-256 matches?) then (yes)
+  :Report VERIFIED and send complete ACK;
+ else (no)
+  :Report failure if write or verification failed;
+ endif
+else (no)
+ :Reject selection or unavailable slot;
+endif
+stop
+@enduml
