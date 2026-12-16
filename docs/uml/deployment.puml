@@ -1,0 +1,31 @@
+@startuml
+node "Windows host A" {
+ artifact "peerconnect.exe 1" as p1
+ folder "peer_1_store" as s1
+ p1 -- s1
+}
+node "Windows host B" {
+ artifact "peerconnect.exe 2" as p2
+ folder "peer_2_store" as s2
+ p2 -- s2
+}
+node "Windows host C" {
+ artifact "peerconnect.exe 3" as p3
+ folder "peer_3_store" as s3
+ p3 -- s3
+}
+node "Windows host D" {
+ artifact "peerconnect.exe 4" as p4
+ folder "peer_4_store" as s4
+ p4 -- s4
+}
+cloud "Trusted IPv4 LAN" as lan
+p1 -- lan : UDP 5001
+p2 -- lan : UDP 5002
+p3 -- lan : UDP 5003
+p4 -- lan : UDP 5004
+note bottom of lan
+No central server. Illustrative four-host deployment;
+four local processes also supported.
+end note
+@enduml
