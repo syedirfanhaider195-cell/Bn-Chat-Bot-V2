@@ -1,0 +1,22 @@
+@startuml
+start
+:ref Initialize peer and restore storage;
+:ref Discover peers / HELLO-WELCOME;
+while (Peer running?) is (yes)
+ if (User operation?) then (Chat)
+  :ref Group/private chat with FEC and ACK;
+ elseif (Publish) then (yes)
+  :ref Stage chunks and announce inventory;
+ elseif (Download) then (yes)
+  :ref DHT lookup if needed;
+  :ref Multi-source block transfer;
+  :ref SHA-256 verification;
+ elseif (Repair) then (yes)
+  :ref Resume placement and inspect replicas;
+ else (Other)
+  :ref Membership/status/menu operations;
+ endif
+endwhile (no)
+:ref LEAVE and cleanup;
+stop
+@enduml
