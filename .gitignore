@@ -1,0 +1,7 @@
+*.exe
+*.o
+*.obj
+*.log
+downloads_peer_*/
+peer_*_store/
+.vscode/
