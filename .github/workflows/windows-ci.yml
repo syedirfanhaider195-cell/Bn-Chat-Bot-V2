@@ -1,0 +1,52 @@
+name: Windows build and smoke test
+on:
+  push:
+    branches: [main, "feature/BCB-*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc
+          path-type: inherit
+      - name: Compile
+        shell: msys2 {0}
+        run: |
+          gcc --version
+          gcc -std=c11 -O2 -Wall -Wextra main.c udp.c peer.c chat.c file_sharing.c dht.c security.c -o peerconnect.exe -lws2_32 -liphlpapi -lbcrypt
+          test -f peerconnect.exe
+      - name: Smoke test
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          for id in 0 33; do
+            if ./peerconnect.exe "$id" > "invalid-${id}.log" 2>&1; then
+              echo "Invalid ID unexpectedly accepted"
+              exit 1
+            fi
+            grep -F "Peer ID must be 1-32." "invalid-${id}.log"
+          done
+          printf '26\n' | timeout 30s ./peerconnect.exe 1 > smoke.log 2>&1
+          grep -F "PeerConnect 1 started on UDP port 5001." smoke.log
+          grep -F "PeerConnect 1 closed." smoke.log
+      - name: Preserve logs and executable
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build-evidence
+          path: |
+            peerconnect.exe
+            smoke.log
+            invalid-*.log
+          if-no-files-found: warn
