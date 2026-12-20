@@ -1,0 +1,32 @@
+@startuml
+component "CLI / Startup\nmain.c" as cli
+component "Membership\npeer.c" as peer
+component "UDP transport / dispatch\nudp.c" as udp
+component "Reliable chat\nchat.c" as chat
+component "Distributed file storage\nfile_sharing.c" as fs
+component "DHT metadata\ndht.c" as dht
+component "SHA-256\nsecurity.c" as sec
+database "Local chunk files\nand catalog" as disk
+component "Windows Winsock" as ws
+component "Windows BCrypt" as bc
+cli --> peer : discovery/status
+cli --> chat : messaging
+cli --> fs : publish/download
+cli --> dht : lookup
+peer --> udp : heartbeat
+peer --> chat : monitorChat()
+peer --> fs : monitorFileTransfers()
+udp --> chat : processFEC / ACK
+udp --> fs : processFilePacket()
+udp --> dht : dhtHandleMessage()
+chat --> udp : sendToPeer()
+fs --> udp : addressing
+fs --> dht : metadata
+dht --> fs : addRemoteFile()
+dht --> udp : sendToPeer()
+fs --> sec : sha256File()
+fs --> disk
+udp --> ws
+fs --> ws : binary datagrams
+sec --> bc
+@enduml

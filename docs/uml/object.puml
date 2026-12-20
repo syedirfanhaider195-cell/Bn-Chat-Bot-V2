@@ -1,0 +1,35 @@
+@startuml
+object "peer1 : Peer process" as p1 {
+ peerID = 1
+ UDP port = 5001
+}
+object "peer2 : Peer process" as p2 {
+ peerID = 2
+ UDP port = 5002
+}
+object "example : Catalog" as f {
+ name = demo.bin
+ size = 16384
+ chunks = 1
+}
+object "local1 : Inventory" as i1 {
+ chunk 0 = present
+}
+object "local2 : Inventory" as i2 {
+ chunk 0 = present
+}
+object "transfer : Download" as d {
+ completed = 1
+ verified = 1
+}
+p1 -- i1
+p2 -- i2
+f -- i1
+f -- i2
+p2 -- d
+d -- f
+note bottom
+Illustrative snapshot, not a captured test.
+Two active peers each hold the single example chunk.
+end note
+@enduml

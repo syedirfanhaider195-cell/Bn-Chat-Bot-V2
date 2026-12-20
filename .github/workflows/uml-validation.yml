@@ -1,0 +1,34 @@
+name: UML validation
+on:
+  push:
+    branches: ["feature/BCB-*", main]
+    paths: ["docs/uml/**", ".github/workflows/uml-validation.yml"]
+  pull_request:
+    paths: ["docs/uml/**", ".github/workflows/uml-validation.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y plantuml graphviz
+      - name: Validate and render available diagrams
+        run: |
+          set -euo pipefail
+          if ! test -d docs/uml; then
+            echo "No UML sources on this branch; validation requires integrated diagrams."
+            exit 0
+          fi
+          plantuml -checkonly -failfast2 docs/uml/*.puml
+          plantuml -tsvg -failfast2 docs/uml/*.puml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uml-svg
+          path: docs/uml/*.svg
+          if-no-files-found: ignore

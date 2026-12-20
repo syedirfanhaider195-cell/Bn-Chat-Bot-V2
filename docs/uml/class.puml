@@ -1,0 +1,69 @@
+@startuml
+hide empty members
+class SharedFile <<C struct>> {
+ used : int
+ id : unsigned int
+ path : char[]
+ name : char[]
+ hash : char[65]
+ size : unsigned long long
+}
+class Catalog <<C struct>> {
+ id : unsigned int
+ chunks : unsigned int
+ size : unsigned long long
+ hash : char[65]
+ local : bitmap
+}
+class Inventory <<C struct>> {
+ bits : bitmap
+ seen : timestamp[]
+ view : uint32_t[]
+ gen : uint32_t[]
+}
+class PartialChunk <<C struct>> {
+ have : byte[]
+ data : byte[]
+ parity : byte[]
+ complete : unsigned int
+}
+class Download <<C struct>> {
+ fp : FILE*
+ done : bitmap
+ completed : unsigned int
+ verified : int
+}
+class DHTRecord <<C struct>> {
+ owner : int
+ fileId : unsigned int
+ hash : char[65]
+ name : char[]
+ expires : timestamp
+}
+class FilePacket <<C struct>> {
+ version : uint8_t
+ type : uint8_t
+ sender : uint8_t
+ destination : uint8_t
+ blockIndex : uint32_t
+ data : byte[512]
+}
+class ChatItem <<C struct>> {
+ seq : unsigned int
+ kind : char
+ message : char[]
+ lastSend : timestamp
+}
+Catalog *-- "0..33" Inventory
+Catalog --> "0..*" PartialChunk : partial pointers
+Download --> "1" Catalog : file pointer
+Download --> "0..*" PartialChunk
+ChatItem --> "0..1" ChatItem : next
+FilePacket ..> Catalog : metadata
+SharedFile ..> Catalog : matching hash
+DHTRecord ..> Catalog : metadata hint
+note bottom
+Conceptual UML representation of C data structures.
+No OO inheritance or implemented classes implied.
+end note
+@enduml

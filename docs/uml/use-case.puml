@@ -1,0 +1,40 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "Peer user" as User
+rectangle "Bn Chat Bot V2" {
+ usecase "Discover LAN peers" as Discover
+ usecase "Connect to discovered peer" as Connect
+ usecase "View peer status" as Status
+ usecase "Send group message" as Group
+ usecase "Send private message" as Private
+ usecase "View chat history" as History
+ usecase "Publish file or folder" as Publish
+ usecase "Search file by name" as Search
+ usecase "Download distributed file" as Download
+ usecase "Verify file integrity" as Verify
+ usecase "Inspect chunk replication" as Replication
+ usecase "Resume storage repair" as Repair
+ usecase "Exit network" as Exit
+}
+User -- Discover
+User -- Connect
+User -- Status
+User -- Group
+User -- Private
+User -- History
+User -- Publish
+User -- Search
+User -- Download
+User -- Verify
+User -- Replication
+User -- Repair
+User -- Exit
+Download ..> Verify : <<include>>
+note bottom of Connect
+ Precondition: peer discovered
+end note
+note bottom of Repair
+ After departure, repair may be resumed manually.
+end note
+@enduml

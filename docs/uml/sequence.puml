@@ -1,0 +1,30 @@
+@startuml
+actor User
+participant "Requester peer" as R
+participant "Holder A" as A
+participant "Holder B" as B
+User -> R : Select catalog entry
+R -> A : FILE_REQUEST(block)
+alt sufficient shards received
+ A -> R : FILE_DATA D1
+ A -> R : FILE_DATA D2 or parity
+ R -> R : Reconstruct block
+ R -> A : FILE_ACK(block)
+else missing block timeout
+ R -> B : FILE_NACK(block), rotate source
+ B -> R : FILE_DATA (two distinct shards)
+ R -> R : Reconstruct block
+ R -> B : FILE_ACK(block)
+end
+note over R,B
+Requests repeat across missing blocks and chunks.
+end note
+R -> R : Write chunks and compute SHA-256
+alt hash matches
+ R -> User : VERIFIED
+ R -> A : Complete ACK if contributing
+ R -> B : Complete ACK if contributing
+else mismatch
+ R -> User : VERIFY FAILED
+end
+@enduml
