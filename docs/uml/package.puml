@@ -1,13 +1,25 @@
 @startuml
 skinparam packageStyle rectangle
-package "Application" { [main.c] as main }
-package "Networking" { [udp.c] as udp
-[peer.c] as peer }
-package "Messaging" { [chat.c] as chat }
-package "Distributed storage" { [file_sharing.c] as files
-[dht.c] as dht }
-package "Integrity" { [security.c] as sec }
-package "Shared definitions" { [peerconnect.h] as defs }
+package "Application" {
+  [main.c] as main
+}
+package "Networking" {
+  [udp.c] as udp
+[peer.c] as peer
+}
+package "Messaging" {
+  [chat.c] as chat
+}
+package "Distributed storage" {
+  [file_sharing.c] as files
+[dht.c] as dht
+}
+package "Integrity" {
+  [security.c] as sec
+}
+package "Shared definitions" {
+  [peerconnect.h] as defs
+}
 main --> udp
 main --> peer
 main --> chat
