@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+object "Requester peer" as R
+object "Holder A" as A
+object "Holder B" as B
+object "User" as U
+U --> R : 1: select file
+R --> A : 2: FILE_REQUEST
+A --> R : 3a: DATA shards
+R --> A : 4a: block ACK
+R --> B : 3b [timeout]: FILE_NACK
+B --> R : 4b: DATA shards
+R --> B : 5b: block ACK
+R --> R : 6: reconstruct/write/hash
+R --> U : 7: verification result
+note bottom
+Branches a and b are alternatives per block.
+Repeat for remaining blocks; complete ACK
+sent to contributing peers on hash match.
+end note
+@enduml
