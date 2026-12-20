@@ -1,0 +1,26 @@
+@startuml
+robust "Chat sender" as C
+robust "File requester" as F
+@0
+C is Sending
+F is Requesting
+@1
+C is Awaiting_ACK
+F is Awaiting_DATA
+@500
+C is Retry
+@600
+F is Retry
+@700
+C is Awaiting_ACK
+F is Awaiting_DATA
+@900
+C is Acknowledged
+F is Block_complete
+note bottom
+Illustrative milliseconds from initial send.
+Configured retry intervals: chat 500 ms;
+file block 600 ms. ACK/data arrival illustrative,
+not measured. Monitor scheduling can add delay.
+end note
+@enduml
