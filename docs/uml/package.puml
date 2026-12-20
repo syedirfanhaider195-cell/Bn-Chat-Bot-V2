@@ -1,0 +1,37 @@
+@startuml
+skinparam packageStyle rectangle
+package "Application" { [main.c] as main }
+package "Networking" { [udp.c] as udp
+[peer.c] as peer }
+package "Messaging" { [chat.c] as chat }
+package "Distributed storage" { [file_sharing.c] as files
+[dht.c] as dht }
+package "Integrity" { [security.c] as sec }
+package "Shared definitions" { [peerconnect.h] as defs }
+main --> udp
+main --> peer
+main --> chat
+main --> files
+main --> dht
+udp --> peer
+udp --> chat
+udp --> files
+udp --> dht
+peer --> udp
+peer --> chat
+peer --> files
+peer --> dht
+chat --> udp
+files --> udp
+files --> dht
+files --> sec
+dht --> udp
+dht --> files
+main ..> defs
+udp ..> defs
+peer ..> defs
+chat ..> defs
+files ..> defs
+dht ..> defs
+sec ..> defs
+@enduml
