@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="399px" preserveAspectRatio="none" style="width:704px;height:399px;" version="1.1" viewBox="0 0 704 399" width="704px" zoomAndPan="magnify"><defs><filter height="300%" id="f1gkppse53y444" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><rect fill="#FEFECE" filter="url(#f1gkppse53y444)" height="49.25" style="stroke: #A80036; stroke-width: 1.5;" width="146" x="6" y="232.66"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="132" x="13" y="245.7987">peer1 : Peer process</text><line style="stroke: #A80036; stroke-width: 1.5;" x1="7" x2="151" y1="250.6288" y2="250.6288"/><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="53" x="12" y="263.911">peerID = 1</text><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="84" x="12" y="275.5516">UDP port = 5001</text><rect fill="#FEFECE" filter="url(#f1gkppse53y444)" height="49.25" style="stroke: #A80036; stroke-width: 1.5;" width="146" x="440" y="8.34"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="132" x="447" y="21.4787">peer2 : Peer process</text><line style="stroke: #A80036; stroke-width: 1.5;" x1="441" x2="585" y1="26.3087" y2="26.3087"/><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="53" x="446" y="39.591">peerID = 2</text><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="84" x="446" y="51.2316">UDP port = 5002</text><rect fill="#FEFECE" filter="url(#f1gkppse53y444)" height="60.8906" style="stroke: #A80036; stroke-width: 1.5;" width="126" x="312" y="226.84"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="112" x="319" y="239.9787">example : Catalog</text><line style="stroke: #A80036; stroke-width: 1.5;" x1="313" x2="437" y1="244.8088" y2="244.8088"/><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="87" x="318" y="258.091">name = demo.bin</text><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="62" x="318" y="269.7316">size = 16384</text><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="53" x="318" y="281.3722">chunks = 1</text><rect fill="#FEFECE" filter="url(#f1gkppse53y444)" height="37.6094" style="stroke: #A80036; stroke-width: 1.5;" width="120" x="19" y="349.06"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="106" x="26" y="362.1987">local1 : Inventory</text><line style="stroke: #A80036; stroke-width: 1.5;" x1="20" x2="138" y1="367.0288" y2="367.0288"/><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="88" x="25" y="380.311">chunk 0 = present</text><rect fill="#FEFECE" filter="url(#f1gkppse53y444)" height="37.6094" style="stroke: #A80036; stroke-width: 1.5;" width="120" x="573" y="349.06"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="106" x="580" y="362.1987">local2 : Inventory</text><line style="stroke: #A80036; stroke-width: 1.5;" x1="574" x2="692" y1="367.0288" y2="367.0288"/><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="88" x="579" y="380.311">chunk 0 = present</text><rect fill="#FEFECE" filter="url(#f1gkppse53y444)" height="49.25" style="stroke: #A80036; stroke-width: 1.5;" width="137" x="383.5" y="117.59"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="123" x="390.5" y="130.7287">transfer : Download</text><line style="stroke: #A80036; stroke-width: 1.5;" x1="384.5" x2="519.5" y1="135.5587" y2="135.5587"/><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="71" x="389.5" y="148.841">completed = 1</text><text fill="#000000" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="56" x="389.5" y="160.4816">verified = 1</text><path d="M174,347.73 L174,387.9956 A0,0 0 0 0 174,387.9956 L538,387.9956 A0,0 0 0 0 538,387.9956 L538,357.73 L528,347.73 L363.39,347.73 L369.81,287.96 L355.39,347.73 L174,347.73 A0,0 0 0 0 174,347.73 " fill="#FBFB77" filter="url(#f1gkppse53y444)" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M528,347.73 L528,357.73 L538,357.73 L528,347.73 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="263" x="180" y="364.7969">Illustrative snapshot, not a captured test.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="343" x="180" y="379.9297">Two active peers each hold the single example chunk.</text><!--MD5=[f3e8e63a0312573547b936ee2cfc0cf8]
+link p1 to i1--><path d="M79,282.39 C79,302.38 79,330.38 79,348.57 " fill="none" id="p1-i1" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[2ffc57186a85a8ccfd4dfaeb17656e4f]
+link p2 to i2--><path d="M521.63,57.91 C544.47,121.27 606.13,292.32 626.42,348.63 " fill="none" id="p2-i2" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[0d56a7cf55deeaa3ee6411aec87fd02f]
+link f to i1--><path d="M311.5,281.58 C256.8,301.65 178.94,330.21 128.69,348.64 " fill="none" id="f-i1" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[abd11dcd7843d3bc387bd523ef1632ee]
+link f to i2--><path d="M438.44,284.99 C485.44,304.77 548.25,331.2 589.63,348.61 " fill="none" id="f-i2" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[556e3992ed6cc5c53504fc61decfe6a1]
+link p2 to d--><path d="M499.31,58.04 C489.26,75.7 475.68,99.59 465.64,117.23 " fill="none" id="p2-d" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[83927d21d02a9ef80e9dccadfc28568c]
+link d to f--><path d="M435.67,167.2 C423.84,184.57 407.77,208.17 395.14,226.71 " fill="none" id="d-f" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[33b5af24e9f58d3981b8e28e1cc1e60f]
+@startuml
+object "peer1 : Peer process" as p1 {
+ peerID = 1
+ UDP port = 5001
+}
+object "peer2 : Peer process" as p2 {
+ peerID = 2
+ UDP port = 5002
+}
+object "example : Catalog" as f {
+ name = demo.bin
+ size = 16384
+ chunks = 1
+}
+object "local1 : Inventory" as i1 {
+ chunk 0 = present
+}
+object "local2 : Inventory" as i2 {
+ chunk 0 = present
+}
+object "transfer : Download" as d {
+ completed = 1
+ verified = 1
+}
+p1 - - i1
+p2 - - i2
+f - - i1
+f - - i2
+p2 - - d
+d - - f
+note bottom
+Illustrative snapshot, not a captured test.
+Two active peers each hold the single example chunk.
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 25.0.5.1+2-LTS
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>
