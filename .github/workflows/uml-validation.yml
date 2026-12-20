@@ -25,7 +25,15 @@ jobs:
             echo "No UML sources on this branch; validation requires integrated diagrams."
             exit 0
           fi
-          plantuml -checkonly -failfast2 docs/uml/*.puml
+          failed=0
+          for diagram in docs/uml/*.puml; do
+            echo "Validating $diagram"
+            if ! plantuml -checkonly "$diagram"; then
+              echo "::error file=$diagram::PlantUML validation failed"
+              failed=1
+            fi
+          done
+          if [ "$failed" -ne 0 ]; then exit 1; fi
           plantuml -tsvg -failfast2 docs/uml/*.puml
       - uses: actions/upload-artifact@v4
         with:
