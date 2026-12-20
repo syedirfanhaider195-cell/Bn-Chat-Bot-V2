@@ -1,10 +1,9 @@
 @startuml
 [*] --> Unknown
 Unknown --> Active : Valid HELLO/WELCOME\nlearn address and session
-Active --> Active : HELLO/WELCOME/PING/PONG\nrefresh last seen
-Active --> Active : Newer valid session\nreset old chat/storage state
-Active --> Inactive : LEAVE for current session
-Active --> Inactive : Heartbeat age > 20 s
+Active : HELLO/WELCOME/PING/PONG / refresh last seen
+Active : Newer valid session / reset old chat/storage state
+Active --> Inactive : LEAVE for current session\nor heartbeat age > 20 s
 Inactive --> Active : Valid HELLO/WELCOME
 note right of Active
 Discovery broadcasts can be stopped

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1148px" preserveAspectRatio="none" style="width:777px;height:1148px;" version="1.1" viewBox="0 0 777 1148" width="777px" zoomAndPan="magnify"><defs><filter height="300%" id="f1k4fyz605k39u" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[821cb0f7c44c35611466e86a6976607d]
+cluster Bn Chat Bot V2--><rect fill="#FFFFFF" filter="url(#f1k4fyz605k39u)" height="905" style="stroke: #000000; stroke-width: 1.5;" width="584.47" x="181.75" y="110.03"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="118" x="414.985" y="125.0251">Bn Chat Bot V2</text><ellipse cx="305.4951" cy="323.033" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="81.4151" ry="18.683" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="134" x="238.4951" y="327.6815">Discover LAN peers</text><ellipse cx="305.4982" cy="169.0296" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="107.7482" ry="23.9496" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="193" x="208.9982" y="173.6781">Connect to discovered peer</text><ellipse cx="305.5011" cy="394.0342" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="73.4711" ry="17.0942" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="115" x="248.0011" y="398.6827">View peer status</text><ellipse cx="305.5028" cy="466.0326" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="87.9128" ry="19.9826" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="149" x="231.0028" y="470.681">Send group message</text><ellipse cx="305.5044" cy="541.0329" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="90.1144" ry="20.4229" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="154" x="228.5044" y="545.6813">Send private message</text><ellipse cx="305.4997" cy="614.0259" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="73.8797" ry="17.1759" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="116" x="247.4997" y="618.6744">View chat history</text><ellipse cx="305.4951" cy="685.033" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="81.4151" ry="18.683" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="134" x="238.4951" y="689.6815">Publish file or folder</text><ellipse cx="305.4951" cy="757.033" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="81.4151" ry="18.683" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="134" x="238.4951" y="761.6815">Search file by name</text><ellipse cx="305.4999" cy="833.032" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="97.2599" ry="21.852" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="170" x="220.4999" y="837.6804">Download distributed file</text><ellipse cx="675.1122" cy="941.0324" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="75.1122" ry="17.4224" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="119" x="615.6122" y="945.6809">Verify file integrity</text><ellipse cx="305.5047" cy="912.0329" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="98.6147" ry="22.1229" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="173" x="219.0047" y="916.6814">Inspect chunk replication</text><ellipse cx="305.4972" cy="249.0274" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="91.8872" ry="20.7774" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="158" x="226.4972" y="253.6759">Resume storage repair</text><ellipse cx="305.5043" cy="984.0329" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="61.5143" ry="14.7029" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="84" x="263.5043" y="988.6813">Exit network</text><!--MD5=[fee662a292a0353a69bd162820bae93b]
+entity User--><ellipse cx="39.5" cy="582.88" fill="#FEFECE" filter="url(#f1k4fyz605k39u)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M39.5,590.88 L39.5,617.88 M26.5,598.88 L52.5,598.88 M39.5,617.88 L26.5,632.88 M39.5,617.88 L52.5,632.88 " fill="none" filter="url(#f1k4fyz605k39u)" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="67" x="6" y="651.3751">Peer user</text><path d="M200.5,68.46 L200.5,93.5928 A0,0 0 0 0 200.5,93.5928 L301.5,93.5928 L305.5,144.62 L309.5,93.5928 L410.5,93.5928 A0,0 0 0 0 410.5,93.5928 L410.5,78.46 L400.5,68.46 L200.5,68.46 A0,0 0 0 0 200.5,68.46 " fill="#FBFB77" filter="url(#f1k4fyz605k39u)" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M400.5,68.46 L400.5,78.46 L410.5,78.46 L400.5,68.46 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="189" x="206.5" y="85.5269">Precondition: peer discovered</text><path d="M134,8.46 L134,33.5928 L477,33.5928 L477,18.46 L467,8.46 L134,8.46 " fill="#FBFB77" filter="url(#f1k4fyz605k39u)" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M467,8.46 L467,18.46 L477,18.46 L467,8.46 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="322" x="140" y="25.5269">After departure, repair may be resumed manually.</text><!--MD5=[27a5a919f2d40ba699934578a59400c6]
+link User to Discover--><path d="M43.17,573.34 C49.24,516.16 69.09,412.98 134,359.03 C159.01,338.24 193.08,328.56 224.19,324.33 " fill="none" id="User-Discover" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[e572581840c9d0d794c7933b86b21db5]
+link User to Connect--><path d="M44.31,573.06 C53.76,480.71 81.4,260.46 134,211.03 C152.77,193.39 177.73,182.81 202.74,176.57 " fill="none" id="User-Connect" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[9acc32825fcbd67eb847476300da9d21]
+link User to Status--><path d="M49.99,573.02 C62.08,530.31 87.25,464.76 134,429.03 C161.73,407.83 199.14,398.64 231.86,394.93 " fill="none" id="User-Status" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[67141e6eb3ba199f7c4756941637724e]
+link User to Group--><path d="M65.2,572.94 C81.72,548.95 105.62,520.13 134,503.03 C160.46,487.09 192.91,477.97 222.36,472.78 " fill="none" id="User-Group" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[ff7dc266ac051986e70753993ff8b744]
+link User to Private--><path d="M73.32,599.57 C82.81,595.61 93.24,591.46 103,588.03 C145.36,573.12 194.39,561.57 233.48,553.65 " fill="none" id="User-Private" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[9aecce486f7bede5d8dc488e17d94ab5]
+link User to History--><path d="M73.4,614.03 C112.66,614.03 179.47,614.03 231.19,614.03 " fill="none" id="User-History" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[b5777ce66b0f9f8477b6f2e105020a8c]
+link User to Publish--><path d="M73.41,627.73 C91.15,634.76 113.53,643.07 134,649.03 C168.42,659.04 207.51,667.5 239.57,673.7 " fill="none" id="User-Publish" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[74a3fdbd19e1c47cc229fca7940b5204]
+link User to Search--><path d="M66.43,655.02 C83.02,677.89 106.55,704.93 134,721.03 C162.05,737.48 196.61,746.46 227.27,751.35 " fill="none" id="User-Search" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[fe4d1e544d1f5aae5d4d05c630db20d2]
+link User to Download--><path d="M51.03,655 C63.76,696.16 89.27,758.32 134,793.03 C156.46,810.46 185.26,820.49 212.77,826.21 " fill="none" id="User-Download" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[56e901ce9e4599b4e5858eb02e8c3624]
+link User to Verify--><path d="M43.57,655.02 C51.52,748.48 76.34,972.59 134,1016.03 C294.49,1136.93 560.13,1005.8 646.24,957.45 " fill="none" id="User-Verify" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[d90290122646a21504cabe6468e084cb]
+link User to Replication--><path d="M43.55,655.11 C50.06,712.38 70.45,815.52 134,872.03 C154.79,890.51 182.5,900.9 209.53,906.6 " fill="none" id="User-Replication" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[365835be078c8a42bcf9c9c59682801d]
+link User to Repair--><path d="M46.54,572.95 C59.07,493.73 90.38,324.37 134,287.03 C156.35,267.9 186.24,257.81 214.75,252.66 " fill="none" id="User-Repair" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[c3047f2c14c367df169148b8f2030ea9]
+link User to Exit--><path d="M46.31,655.05 C58.62,736.03 89.89,912.08 134,952.03 C163.91,979.12 209.23,986.62 245.62,987.61 " fill="none" id="User-Exit" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[d8f009852a000c7b4811ea8f887a16e9]
+link Download to Verify--><path d="M378.72,847.67 C409.24,854.35 445.05,862.81 477,872.03 C530.13,887.35 589.91,908.9 629.56,923.83 " fill="none" id="Download-&gt;Verify" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="633.84,925.44,626.8175,918.5346,629.1584,923.6844,624.0085,926.0252,633.84,925.44" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="61" x="508" y="878.0069">«include»</text><!--MD5=[945c5d8c532d60be86740cdf08753414]
+link Repair to GMN383--><path d="M213.32,250.12 C170.96,245.06 125.35,230.26 103.5,192.53 C75.88,144.84 75.88,116.22 103.5,68.53 C112.35,53.25 125.21,42.08 140.22,34.01 " fill="none" id="Repair-GMN383" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[cd12a83a27b3bb53b4c479d431daa98f]
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "Peer user" as User
+rectangle "Bn Chat Bot V2" {
+ usecase "Discover LAN peers" as Discover
+ usecase "Connect to discovered peer" as Connect
+ usecase "View peer status" as Status
+ usecase "Send group message" as Group
+ usecase "Send private message" as Private
+ usecase "View chat history" as History
+ usecase "Publish file or folder" as Publish
+ usecase "Search file by name" as Search
+ usecase "Download distributed file" as Download
+ usecase "Verify file integrity" as Verify
+ usecase "Inspect chunk replication" as Replication
+ usecase "Resume storage repair" as Repair
+ usecase "Exit network" as Exit
+}
+User - - Discover
+User - - Connect
+User - - Status
+User - - Group
+User - - Private
+User - - History
+User - - Publish
+User - - Search
+User - - Download
+User - - Verify
+User - - Replication
+User - - Repair
+User - - Exit
+Download ..> Verify : <<include>>
+note bottom of Connect
+ Precondition: peer discovered
+end note
+note bottom of Repair
+ After departure, repair may be resumed manually.
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 25.0.5.1+2-LTS
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>
