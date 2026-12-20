@@ -1,11 +1,12 @@
 @startuml
 title Illustrative timing (milliseconds) - chat retry 500 ms, file retry 600 ms
+scale 100 as 100 pixels
 robust "Chat sender" as C
 robust "File requester" as F
 @0
 C is Sending
 F is Requesting
-@1
+@50
 C is Awaiting_ACK
 F is Awaiting_DATA
 @500
